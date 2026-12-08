@@ -826,6 +826,13 @@ label[data-shrink="false"] + .MuiInputBase-formControl .mui-mn570x:focus::-webki
 .site.d .nearyou [data-testid="heroCurtain"] p{width:297px}
 .m .ny-placeholder p{color:#212121!important}
 .ny-body.ny-anim>*{animation:fade .4s ease-out}
+/* mobile: matches the live Trustpilot widget at phone width – centred stars + Trustpilot logo, no label or review-count text */
+.m .trustpilot-widget{max-width:100%;display:flex;justify-content:center}
+.m .tp-static{justify-content:center;max-width:100%}
+.m .tp-static>b,.m .tp-static>span:first-of-type{display:none}
+/* mobile: dropdown matches the 48px locate button */
+.m .nearyou .MuiInputBase-root{height:48px!important;min-height:0!important}
+.m .nearyou .MuiSelect-select{padding-top:12px!important;padding-bottom:12px!important;min-height:24px!important;height:auto!important;line-height:24px!important}
 /* no divider lines above/below Reset prototype */
 .side section:has(#status),.side section:has(#resetBtn){border-bottom:0}
 .side .side-foot{border-top:0}
@@ -977,7 +984,7 @@ html body{background:#f6f1ff}
 </head>
 <body>
 <header class="proto-bar">
-  <div class="proto-title"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1828" target="_blank" rel="noopener" aria-label="Jira ticket POST-1828 (opens Jira in a new tab)">Jira ticket: POST-1828<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <div class="proto-title"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1826" target="_blank" rel="noopener" aria-label="Jira ticket POST-1826 (opens Jira in a new tab)">Jira ticket: POST-1826<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <div class="proto-center"><div class="proto-group" role="group" aria-label="Device">
     <div class="seg" id="deviceSeg">
       <button data-device="desktop" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop</button>
@@ -985,7 +992,7 @@ html body{background:#f6f1ff}
     </div>
   </div>
   </div>
-  <div class="proto-title" style="visibility:hidden" aria-hidden="true"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1828" tabindex="-1">Jira ticket: POST-1828<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <div class="proto-title" style="visibility:hidden" aria-hidden="true"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1826" tabindex="-1">Jira ticket: POST-1826<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
 </header>
 <aside class="side" aria-label="Prototype settings">
   <section><div class="ci-head"><h6>Code inspect</h6>
@@ -1007,7 +1014,7 @@ html body{background:#f6f1ff}
   <section><h6>Current state</h6><div class="proto-status" id="status"></div></section>
   <section>
     <button class="proto-reset" id="resetBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset prototype</button></section>
-  <section class="side-foot"><a class="proto-reset" id="fbBtn" href="slack://user?team=TBN5GCRD3&amp;id=U08KW5R8WEP" onclick="try{navigator.clipboard.writeText('POST-1828: ').then(function(){var h=document.getElementById('fbHint');if(h)h.textContent='Copied POST-1828: – paste it into Slack'})}catch(e){}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Questions? Feedback?</a>
+  <section class="side-foot"><a class="proto-reset" id="fbBtn" href="slack://user?team=TBN5GCRD3&amp;id=U08KW5R8WEP" onclick="try{navigator.clipboard.writeText('POST-1826: ').then(function(){var h=document.getElementById('fbHint');if(h)h.textContent='Copied POST-1826: – paste it into Slack'})}catch(e){}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Questions? Feedback?</a>
   <p id="fbHint">Sends a DM over Slack</p></section>
 </aside>
 <main class="stage" id="stage"></main>
