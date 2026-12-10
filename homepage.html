@@ -1365,16 +1365,19 @@ function SRP(){
   const h1=q('main h1'); if(h1) h1.textContent=title;
   if(single){
     const p=h1&&h1.parentElement.querySelector('p');
-    if(p) p.innerHTML=`Known for its creativity, architecture and live entertainment, ${esc(sel[0])} is one of the UK's leading cultural destinations. Discover what's on at <a>${esc(LOC[sel[0]].venue)}</a>.`;
+    if(p) p.innerHTML=`Known for its creativity, architecture and live entertainment, <b>${esc(sel[0])}</b> is one of the UK's leading cultural destinations. Discover what's on at <a><b>${esc(LOC[sel[0]].venue)}</b></a>.`;
   }
-  /* breadcrumb: Home > Shows > What's on near you */
+  /* breadcrumb: Home > Shows > [location] (single location) or Home > Shows (multiple) */
   const bc=q('nav.mui-1sno37p ol');
-  if(bc){
-    const lis=[...bc.children], sep=lis[1], cur=lis[2];
-    if(sep&&cur){
-      const link=document.createElement('li'); link.innerHTML=`<a data-type="composed" data-act="home" class="${lis[0].querySelector('a').className}">Shows</a>`;
-      cur.querySelector('span').textContent='What’s on near you';
-      bc.insertBefore(link,cur); bc.insertBefore(sep.cloneNode(true),cur);
+  if(bc&&single){
+    const [homeLi,sepLi,curLi]=bc.children;
+    if(curLi&&sepLi&&homeLi){
+      const link=homeLi.cloneNode(true), a=link.querySelector('a');
+      a.textContent='Shows'; a.setAttribute('href','#');
+      curLi.querySelector('span').textContent=sel[0];
+      bc.replaceChild(link,curLi);
+      bc.appendChild(sepLi.cloneNode(true));
+      bc.appendChild(curLi);
     }
   }
   qa('nav[aria-label="breadcrumbs"] a').forEach(a=>{ if(a.textContent.trim()==='Home') a.dataset.act='home'; });
@@ -1390,7 +1393,10 @@ function SRP(){
   }
   /* genre tabs */
   qa('nav[aria-label="Genres"] a').forEach(a=>{
-    const n=a.textContent.trim(); a.dataset.act='tab'; a.dataset.tab=n;
+    /* genres are out of scope for this prototype: shown but not clickable */
+    const n=a.textContent.trim();
+    a.removeAttribute('href'); a.removeAttribute('data-act'); a.setAttribute('aria-disabled','true'); a.tabIndex=-1;
+    a.style.pointerEvents='none'; a.style.cursor='default';
     if(n===S.tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
   const tn=q('[data-testid="listing-meta-total-number"]'); if(tn) tn.textContent=`${total} shows`;
